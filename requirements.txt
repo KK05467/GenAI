@@ -7,7 +7,7 @@ langchain-openai
 openai
 
 #Anthropic Integration
-lanchain-anthropic
+langchain-anthropic
 
 #Google Gemini (PaLM) Integration
 langchain-google-genai
