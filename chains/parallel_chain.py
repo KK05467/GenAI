@@ -9,7 +9,7 @@ load_dotenv()
 
 model1 = ChatOpenAI
 
-model2 = ChatAnthropic(mdoel_name = 'claude-3')
+model2 = ChatAnthropic(mdoel_name = 'claude-3-7-sonnet-20250219')
 
 prompt1 = ChatPromptTemplate(
     template = 'Generate short and simple notes on \n {text}',
@@ -29,12 +29,19 @@ prompt3 = ChatPromptTemplate(
 parser = StrOutputParser()
 
 parallel_chain = RunnableParallel({
-    'notes' : prompt1 | model | parser,
-    'quiz' : prompt2 | model | parser
+    'notes' : prompt1 | model1 | parser,
+    'quiz' : prompt2 | model2 | parser
 })
 
-merge_chain = prompt3 | model | parser
+merge_chain = prompt3 | model1 | parser
 
 chain = parallel_chain|merge_chain
 
-chian.invoke()
+text = "Keertan Kumar Singh from Mokama, Patna, Bihar. He is currently living in Varanasi, UP. And currently studying at IIIT Bhubaneswar. He is in 3rd year of his B.tech programme in IT major domain."
+result = chain.invoke({
+    'text' : text
+})
+
+print(result)
+
+chain.get_graph().print_ascii()
